@@ -14,8 +14,11 @@ import { NormalButton, PrimaryButton } from "../components/Buttons";
 import { BrandLogo } from "../components/BrandLogo";
 import { StatusChip } from "../components/StatusChip";
 import { UserProfileCard } from "../components/UserProfileCard";
-import { fetchSharedWatchlistByToken } from "../lib/sharing";
-import { getUserMovies, saveMovieToWatchlist } from "../lib/back4app";
+import { fetchSharedWatchlistByToken } from "../services/sharingService";
+import {
+  getUserMovies,
+  saveMovieToWatchlist,
+} from "../services/watchlistService";
 
 const SECTIONS = [
   { key: "want to watch", label: "Want to Watch" },

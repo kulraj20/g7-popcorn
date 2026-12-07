@@ -3,7 +3,7 @@ import { Paper, Stack, Typography, Snackbar, Alert, Box } from "@mui/material";
 import { COLORS, FONTS } from "./theme";
 import { NormalButton, PrimaryButton } from "./Buttons";
 import { CustomLink } from "./CustomLink";
-import { getOrCreateSharedLink } from "../lib/sharing";
+import { getOrCreateSharedLink } from "../services/sharingService";
 
 export function ShareWatchlistPanel({
   user,
