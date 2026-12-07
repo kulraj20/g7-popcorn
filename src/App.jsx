@@ -12,10 +12,10 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import { AuthForm } from "./components/AuthForm";
-import { BrandLogo } from "./components/BrandLogo";
-import { NavigationMenu } from "./components/NavigationMenu";
-import { UserProfileCard } from "./components/UserProfileCard";
-import { WatchlistSection } from "./components/WatchlistSection";
+import { BrandLogo } from "./components/ui/BrandLogo";
+import { NavigationMenu } from "./components/layout/NavigationMenu";
+import { UserProfileCard } from "./components/layout/UserProfileCard";
+import { WatchlistSection } from "./components/watchlist/WatchlistSection";
 import { SharedWatchlistPage } from "./pages/SharedWatchlistPage";
 import { COLORS, FONTS, theme } from "./components/theme";
 import { getBack4App, isBack4AppConfigured } from "./lib/back4app";

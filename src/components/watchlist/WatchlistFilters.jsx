@@ -1,5 +1,5 @@
 import { Chip, Paper, Stack, Typography } from "@mui/material";
-import { COLORS, FONTS } from "./theme";
+import { COLORS, FONTS } from "../theme";
 
 const RATING_OPTIONS = [
   { value: "All", label: "All ratings" },
@@ -23,7 +23,7 @@ function FilterGroup({ label, children }) {
       >
         {label}
       </Typography>
-      <Stack direction="row" useFlexGap flexWrap="wrap" spacing={1}>
+      <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
         {children}
       </Stack>
     </Stack>
@@ -84,7 +84,7 @@ export function WatchlistFilters({
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={{ xs: 2, sm: 3 }}
-          alignItems={{ xs: "flex-start", sm: "flex-end" }}
+          sx={{ alignItems: { xs: "flex-start", sm: "flex-end" } }}
         >
           <FilterGroup label="RATING">
             {RATING_OPTIONS.map(({ value, label }) => {

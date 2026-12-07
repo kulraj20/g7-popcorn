@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { Paper, Stack, Typography, Snackbar, Alert, Box } from "@mui/material";
 import { COLORS, FONTS } from "./theme";
-import { NormalButton, PrimaryButton } from "./Buttons";
-import { CustomLink } from "./CustomLink";
+import { NormalButton, PrimaryButton } from "./ui/Buttons";
+import { CustomLink } from "./ui/CustomLink";
 import { getOrCreateSharedLink } from "../services/sharingService";
 
 export function ShareWatchlistPanel({

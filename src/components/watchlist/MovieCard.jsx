@@ -12,10 +12,10 @@ import StarBorderIcon from "@mui/icons-material/StarBorder";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
-import { COLORS, FONTS } from "./theme";
-import { PrimaryButton } from "./Buttons";
-import { StatusChip } from "./StatusChip";
-import { ActionMenu } from "./ui/ActionMenu";
+import { COLORS, FONTS } from "../theme";
+import { PrimaryButton } from "../ui/Buttons";
+import { StatusChip } from "../ui/StatusChip";
+import { ActionMenu } from "../ui/ActionMenu";
 
 const editBtnSx = {
   width: 96,
@@ -66,11 +66,16 @@ export const MovieCard = ({
           spacing={{ xs: 1.5, md: 3 }}
         >
           <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
-            <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1}>
+            <Stack
+              direction="row"
+              useFlexGap
+              gap={1}
+              sx={{ flexWrap: "wrap", alignItems: "center" }}
+            >
               <Typography
                 variant="body1"
                 title={title}
-                maxLines={2}
+                className="clamp-2"
                 sx={{
                   fontWeight: FONTS.weights.bold,
                   maxWidth: { xs: "100%", sm: "65%" },
@@ -78,6 +83,7 @@ export const MovieCard = ({
               >
                 {title}
               </Typography>
+
               {genre && <StatusChip label={genre} />}
               {status === "Watched" && rating > 0 && (
                 <Rating
@@ -97,7 +103,7 @@ export const MovieCard = ({
             </Stack>
 
             {description && (
-              <Typography variant="caption" maxLines={2}>
+              <Typography variant="caption" className="clamp-2">
                 {description}
               </Typography>
             )}
@@ -105,8 +111,7 @@ export const MovieCard = ({
 
           <Stack
             direction="row"
-            flexWrap="wrap"
-            alignItems="center"
+            useFlexGap
             gap={1.5}
             sx={{
               width: { xs: "100%", md: 320 },

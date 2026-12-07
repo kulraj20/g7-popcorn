@@ -20,3 +20,10 @@ body {
   background: #1e1e1e;
   color: #f5f2ea;
 }
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

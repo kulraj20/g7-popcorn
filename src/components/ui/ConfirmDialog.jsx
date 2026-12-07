@@ -5,7 +5,7 @@ import {
   DialogTitle,
   Typography,
 } from "@mui/material";
-import { DeleteButton, NormalButton } from "../Buttons";
+import { DeleteButton, NormalButton } from "../ui/Buttons";
 
 const dialogButtonSx = {
   px: 2,

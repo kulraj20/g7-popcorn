@@ -8,14 +8,14 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import AddMovieForm from "./AddMovieForm";
+import AddMovieForm from "../addMovieForm/AddMovieForm";
 import { MovieCard } from "./MovieCard";
-import { ShareWatchlistPanel } from "./ShareWatchlistPanel";
+import { ShareWatchlistPanel } from "../ShareWatchlistPanel";
 import { WatchlistFilters } from "./WatchlistFilters";
-import { ConfirmDialog } from "./ui/ConfirmDialog";
-import { FONTS } from "./theme";
-import { useWatchlist } from "../hooks/useWatchlist";
-import { useMovieFilters } from "../hooks/useMovieFilters";
+import { ConfirmDialog } from "../ui/ConfirmDialog";
+import { FONTS } from "../theme";
+import { useWatchlist } from "../../hooks/useWatchlist";
+import { useMovieFilters } from "../../hooks/useMovieFilters";
 
 const STATUS_OPTIONS = ["Want to Watch", "Watching", "Watched"];
 
@@ -80,7 +80,7 @@ export function WatchlistSection({
 
       <Box id="watchlist-board" ref={boardRef}>
         {isLoading ? (
-          <Stack alignItems="center" py={6}>
+          <Stack sx={{ alignItems: "center", py: 6 }}>
             <CircularProgress />
           </Stack>
         ) : (
@@ -94,8 +94,10 @@ export function WatchlistSection({
                 <Stack key={statusName} spacing={1.5}>
                   <Stack
                     direction="row"
-                    justifyContent="space-between"
-                    alignItems="center"
+                    sx={{
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
                   >
                     <Typography variant="body1" fontWeight={FONTS.weights.bold}>
                       {statusName}
@@ -113,8 +115,7 @@ export function WatchlistSection({
                     <Typography
                       variant="caption"
                       color="text.secondary"
-                      textAlign="center"
-                      py={2}
+                      sx={{ textAlign: "center", py: 2 }}
                     >
                       No movies in {statusName.toLowerCase()}.
                     </Typography>

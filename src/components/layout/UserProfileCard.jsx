@@ -1,4 +1,3 @@
-import React from "react";
 import { Paper, Stack, Avatar, Typography } from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
 import { COLORS, FONTS } from "../theme";
@@ -24,11 +23,10 @@ export const UserProfileCard = ({
   >
     <Stack
       direction="row"
-      alignItems="center"
-      justifyContent="space-between"
+      sx={{ justifyContent: "space-between", alignItems: "center" }}
       spacing={2}
     >
-      <Stack direction="row" alignItems="center" spacing={1.5}>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
         <Avatar
           src={avatarUrl}
           sx={{

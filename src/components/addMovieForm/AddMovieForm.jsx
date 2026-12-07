@@ -11,8 +11,8 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { COLORS, FONTS } from "../theme";
-import { NormalButton, PrimaryButton } from "../Buttons";
-import { CustomTextField } from "../CustomInputs";
+import { NormalButton, PrimaryButton } from "../ui/Buttons";
+import { CustomTextField } from "../ui/CustomInputs";
 import "./AddMovieForm.css";
 
 const initialFormState = {
