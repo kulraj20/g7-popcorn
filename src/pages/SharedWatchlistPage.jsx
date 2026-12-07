@@ -49,6 +49,45 @@ export function SharedWatchlistPage({
     setLoading(true);
     setError("");
 
+    const loadWatchlist = (isBackground = false) => {
+      fetchSharedWatchlistByToken(token)
+        .then((res) => {
+          if (mounted) {
+            setData(res);
+            setError("");
+          }
+        })
+        .catch((err) => {
+          // Při tichém obnovení na pozadí nechceme shodit už načtenou stránku
+          if (mounted && !isBackground) {
+            setError(err.message || "Could not load this shared watchlist.");
+          }
+        })
+        .finally(() => {
+          if (mounted && !isBackground) setLoading(false);
+        });
+    };
+
+    loadWatchlist(false);
+
+    const intervalId = setInterval(() => {
+      // Dotazovat se jen pokud je záložka prohlížeče aktivní
+      if (document.visibilityState === "visible") {
+        loadWatchlist(true);
+      }
+    }, 5000);
+
+    return () => {
+      mounted = false;
+      clearInterval(intervalId);
+    };
+  }, [token]);
+
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
+    setError("");
+
     fetchSharedWatchlistByToken(token)
       .then((res) => {
         if (mounted) setData(res);
