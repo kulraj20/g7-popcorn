@@ -1,5 +1,5 @@
 import { Box, Button, Stack } from "@mui/material";
-import { COLORS } from "./theme";
+import { COLORS } from "../theme";
 
 export function NavigationMenu({ items, activeView, onViewChange }) {
   return (
@@ -16,7 +16,12 @@ export function NavigationMenu({ items, activeView, onViewChange }) {
     >
       <Stack
         direction="row"
-        sx={{ flexWrap: "wrap", maxWidth: 1200, mx: "auto", px: { xs: 2, md: 4 } }}
+        sx={{
+          flexWrap: "wrap",
+          maxWidth: 1200,
+          mx: "auto",
+          px: { xs: 2, md: 4 },
+        }}
       >
         {items.map(({ id, label }) => {
           const isActive = id === activeView;

@@ -10,9 +10,9 @@ import {
   Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { COLORS, FONTS } from "./theme";
-import { NormalButton, PrimaryButton } from "./Buttons";
-import { CustomTextField } from "./CustomInputs";
+import { COLORS, FONTS } from "../theme";
+import { NormalButton, PrimaryButton } from "../Buttons";
+import { CustomTextField } from "../CustomInputs";
 import "./AddMovieForm.css";
 
 const initialFormState = {
@@ -97,8 +97,7 @@ const AddMovieForm = ({ todo = null, onClose, onSave }) => {
   }, [successMessage, onClose]);
 
   const isRatingDisabled = formData.status !== "Watched";
-  const activeRating =
-    hoverRating || Number(formData.rating) || 0;
+  const activeRating = hoverRating || Number(formData.rating) || 0;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -461,11 +460,7 @@ const AddMovieForm = ({ todo = null, onClose, onSave }) => {
               <Alert severity="success">{successMessage}</Alert>
             )}
 
-            <Stack
-              direction="row"
-              spacing={2}
-              className="add-movie-actions"
-            >
+            <Stack direction="row" spacing={2} className="add-movie-actions">
               <NormalButton
                 type="button"
                 onClick={onClose}
@@ -494,11 +489,7 @@ const AddMovieForm = ({ todo = null, onClose, onSave }) => {
                   },
                 }}
               >
-                {isSubmitting
-                  ? "Saving..."
-                  : todo
-                    ? "Save Movie"
-                    : "Add Movie"}
+                {isSubmitting ? "Saving..." : todo ? "Save Movie" : "Add Movie"}
               </PrimaryButton>
             </Stack>
           </Stack>

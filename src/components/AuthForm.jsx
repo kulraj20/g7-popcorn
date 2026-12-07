@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Alert, Stack, Typography } from "@mui/material";
-import { BrandLogo } from "./BrandLogo";
-import { NormalButton, PrimaryButton } from "./Buttons";
-import { CustomTextField } from "./CustomInputs";
+import { BrandLogo } from "./ui/BrandLogo";
+import { NormalButton, PrimaryButton } from "./ui/Buttons";
+import { CustomTextField } from "./ui/CustomInputs";
 import { COLORS } from "./theme";
 import { getBack4App } from "../lib/back4app";
 

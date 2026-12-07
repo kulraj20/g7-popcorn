@@ -15,10 +15,10 @@ import {
 } from "@mui/material";
 import AddMovieForm from "./AddMovieForm";
 import { DeleteButton, NormalButton } from "./Buttons";
-import { MovieCard } from "./MovieCard";
-import { ShareWatchlistPanel } from "./ShareWatchlistPanel";
-import { COLORS, FONTS } from "./theme";
-import { useWatchlist } from "../hooks/useWatchlist";
+import { MovieCard } from "../MovieCard";
+import { ShareWatchlistPanel } from "../ShareWatchlistPanel";
+import { COLORS, FONTS } from "../theme";
+import { useWatchlist } from "../../hooks/useWatchlist";
 
 const STATUS_OPTIONS = ["Want to Watch", "Watching", "Watched"];
 
@@ -154,16 +154,12 @@ export function WatchlistSection({
     switch (sortBy) {
       case "title": {
         const direction = sortDirection === "asc" ? 1 : -1;
-        sorted.sort(
-          (a, b) => direction * a.title.localeCompare(b.title),
-        );
+        sorted.sort((a, b) => direction * a.title.localeCompare(b.title));
         break;
       }
       case "rating": {
         const direction = sortDirection === "desc" ? -1 : 1;
-        sorted.sort(
-          (a, b) => direction * ((a.rating || 0) - (b.rating || 0)),
-        );
+        sorted.sort((a, b) => direction * ((a.rating || 0) - (b.rating || 0)));
         break;
       }
       case "newest":
@@ -435,10 +431,7 @@ export function WatchlistSection({
                         No movies in {statusName.toLowerCase()}.
                       </Typography>
                     ) : (
-                      <Stack
-                        spacing={2}
-                        sx={{ alignItems: "stretch" }}
-                      >
+                      <Stack spacing={2} sx={{ alignItems: "stretch" }}>
                         {columnMovies.map((movie) => (
                           <MovieCard
                             key={movie.id}

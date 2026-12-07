@@ -10,10 +10,10 @@ import {
   Snackbar,
 } from "@mui/material";
 import { COLORS, FONTS } from "../components/theme";
-import { NormalButton, PrimaryButton } from "../components/Buttons";
-import { BrandLogo } from "../components/BrandLogo";
-import { StatusChip } from "../components/StatusChip";
-import { UserProfileCard } from "../components/UserProfileCard";
+import { NormalButton, PrimaryButton } from "../components/ui/Buttons";
+import { BrandLogo } from "../components/ui/BrandLogo";
+import { StatusChip } from "../components/ui/StatusChip";
+import { UserProfileCard } from "../components/layout/UserProfileCard";
 import { fetchSharedWatchlistByToken } from "../services/sharingService";
 import {
   getUserMovies,
