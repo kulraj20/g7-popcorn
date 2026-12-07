@@ -101,12 +101,13 @@ export const components = {
   },
   MuiButton: {
     styleOverrides: {
-      outlinedPrimary: {
+      outlined: {
         minWidth: 112,
         minHeight: 38,
         paddingInline: 10,
         borderColor: `${COLORS.gold}99`,
-        fontSize: "12px",
+        color: COLORS.gold,
+        fontSize: "14px",
         fontWeight: FONTS.weights.bold,
         whiteSpace: "nowrap",
         "&:hover": {

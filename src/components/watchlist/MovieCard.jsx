@@ -112,8 +112,10 @@ export const MovieCard = ({
           <Stack
             direction="row"
             useFlexGap
-            gap={1.5}
             sx={{
+              flexWrap: "wrap",
+              alignItems: "flex-start",
+              gap: 1.5,
               width: { xs: "100%", md: 320 },
               flexShrink: 0,
               borderTop: { xs: `1px solid ${COLORS.taupe}33`, md: "none" },
