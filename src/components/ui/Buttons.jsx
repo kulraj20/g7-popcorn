@@ -1,6 +1,5 @@
-import React from "react";
 import { Button, Typography } from "@mui/material";
-import { COLORS, FONTS } from "./theme";
+import { COLORS, FONTS } from "../theme";
 
 export const NormalButton = ({ children, sx, ...props }) => (
   <Button
