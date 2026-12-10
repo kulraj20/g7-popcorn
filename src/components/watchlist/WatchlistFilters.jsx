@@ -80,9 +80,13 @@ const styles = {
     color: COLORS.taupe,
     borderColor: `${COLORS.taupe}88`,
   },
+  // Sits right after the controls with a normal gap (not pushed to the
+  // edge), vertically centred on the 38px controls.
   resetLink: {
-    ml: "auto",
-    pl: 1,
+    ml: 1,
+    height: 38,
+    display: "inline-flex",
+    alignItems: "center",
     fontSize: "14px",
     whiteSpace: "nowrap",
     color: COLORS.gold,
