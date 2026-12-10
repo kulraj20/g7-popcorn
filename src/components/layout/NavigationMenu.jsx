@@ -1,5 +1,5 @@
 import { Box, Button, Stack } from "@mui/material";
-import { COLORS } from "../theme";
+import { COLORS, FONTS } from "../theme";
 
 export function NavigationMenu({ items, activeView, onViewChange }) {
   return (
@@ -10,7 +10,7 @@ export function NavigationMenu({ items, activeView, onViewChange }) {
         position: "sticky",
         top: 0,
         zIndex: (theme) => theme.zIndex.appBar,
-        bgcolor: COLORS.darkGray,
+        bgcolor: COLORS.black,
         borderBottom: `1px solid ${COLORS.taupe}33`,
       }}
     >
@@ -18,12 +18,9 @@ export function NavigationMenu({ items, activeView, onViewChange }) {
         direction="row"
         sx={{
           flexWrap: "wrap",
-          maxWidth: 1200,
-          mx: "auto",
-          px: { xs: 2, md: 4 },
         }}
       >
-        {items.map(({ id, label }) => {
+        {items.map(({ id, label, count }) => {
           const isActive = id === activeView;
 
           return (
@@ -35,12 +32,13 @@ export function NavigationMenu({ items, activeView, onViewChange }) {
               sx={{
                 flex: "1 1 auto",
                 minWidth: 0,
-                minHeight: 48,
+                minHeight: 52,
                 px: 1,
-                fontSize: { xs: "0.875rem", sm: "1rem" },
+                fontSize: { xs: "15px", sm: "17px" },
+                fontWeight: FONTS.weights.bold,
                 color: isActive ? COLORS.gold : COLORS.cream,
                 borderRadius: 0,
-                borderBottom: "2px solid",
+                borderBottom: "3px solid",
                 borderColor: isActive ? COLORS.gold : "transparent",
                 "&.Mui-focusVisible": {
                   outline: `2px solid ${COLORS.gold}`,
@@ -49,6 +47,24 @@ export function NavigationMenu({ items, activeView, onViewChange }) {
               }}
             >
               {label}
+              {count !== undefined && (
+                <Box
+                  component="span"
+                  sx={{
+                    ml: 1,
+                    px: 0.875,
+                    minWidth: 22,
+                    lineHeight: "22px",
+                    borderRadius: "999px",
+                    fontSize: "13px",
+                    textAlign: "center",
+                    color: isActive ? COLORS.black : COLORS.taupe,
+                    backgroundColor: isActive ? COLORS.gold : `${COLORS.taupe}22`,
+                  }}
+                >
+                  {count}
+                </Box>
+              )}
             </Button>
           );
         })}

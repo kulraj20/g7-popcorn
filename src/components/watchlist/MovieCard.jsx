@@ -69,7 +69,7 @@ export const MovieCard = ({
             <Stack
               direction="row"
               useFlexGap
-              gap={1}
+              spacing={1}
               sx={{ flexWrap: "wrap", alignItems: "center" }}
             >
               <Typography

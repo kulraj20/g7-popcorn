@@ -1,9 +1,33 @@
 import { useState, useEffect } from "react";
-import { Paper, Stack, Typography, Snackbar, Alert, Box } from "@mui/material";
+import { Box, Stack, Typography, Snackbar, Alert } from "@mui/material";
 import { COLORS, FONTS } from "./theme";
 import { NormalButton, PrimaryButton } from "./ui/Buttons";
 import { CustomLink } from "./ui/CustomLink";
 import { getOrCreateSharedLink } from "../services/sharingService";
+
+const styles = {
+  root: {
+    width: "100%",
+    textAlign: "left",
+  },
+  hero: {
+    justifyContent: "space-between",
+    alignItems: { xs: "stretch", md: "center" },
+  },
+  heading: {
+    fontSize: { xs: "32px", md: "45px" },
+  },
+  // Both buttons share one height; on phones they split the row evenly.
+  buttonRow: {
+    "& > .MuiButton-root": {
+      minHeight: 44,
+      flex: { xs: 1, sm: "none" },
+    },
+  },
+  snackbarLink: {
+    ml: 1,
+  },
+};
 
 export function ShareWatchlistPanel({
   user,
@@ -69,70 +93,51 @@ export function ShareWatchlistPanel({
     }
   }
 
+  const userName = user?.get("name");
+
   return (
-    <Paper
-      elevation={0}
-      sx={{
-        backgroundColor: COLORS.darkGray,
-        border: `1px solid ${COLORS.taupe}44`,
-        borderRadius: 2,
-        p: { xs: 2.5, md: 3.5 },
-        width: "100%",
-        textAlign: "left",
-      }}
-    >
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
-          rowGap: 3,
-          columnGap: 4,
-          alignItems: "center",
-        }}
+    <Stack spacing={4} sx={styles.root}>
+      <Stack
+        direction={{ xs: "column", md: "row" }}
+        spacing={2}
+        sx={styles.hero}
       >
-        <Stack spacing={1}>
-          <Typography
-            variant="caption"
-            sx={{ color: COLORS.gold, textTransform: "uppercase" }}
-          >
-            Dashboard
+        <Stack spacing={0.5}>
+          <Typography variant="h1" sx={styles.heading}>
+            {userName ? `${userName}'s Watchlist` : "Watchlist"}
           </Typography>
-          <Typography
-            variant="h1"
-            sx={{
-              color: COLORS.cream,
-              fontWeight: FONTS.weights.bold,
-              fontSize: { xs: "30px", md: "38px" },
-              lineHeight: 1.15,
-            }}
-          >
-            What are you watching next?
-          </Typography>
-          <Typography variant="caption" sx={{ color: COLORS.taupe }}>
-            Keep the good recommendations close.
-          </Typography>
-          <Box sx={{ pt: 0.5 }}>
+          <Box>
             <CustomLink href="#view-shared" onClick={handleViewSharedPage}>
               View shared page →
             </CustomLink>
           </Box>
         </Stack>
 
-        <Stack
-          spacing={1.5}
-          sx={{
-            minWidth: { xs: "100%", md: 210 },
-            width: { xs: "100%", md: "fit-content" },
-            maxWidth: { xs: "none", md: 280 },
-            justifySelf: "center",
-          }}
-        >
+        <Stack direction="row" spacing={1.5} sx={styles.buttonRow}>
+          <NormalButton
+            onClick={handleCopyShareLink}
+            disabled={loading}
+            sx={{
+              minHeight: 44,
+              px: 2.5,
+              backgroundColor: "transparent",
+              color: COLORS.taupe,
+              borderColor: `${COLORS.taupe}88`,
+              "& .MuiTypography-root": { fontSize: "16px" },
+              "&:hover": {
+                backgroundColor: `${COLORS.taupe}12`,
+                color: COLORS.cream,
+                borderColor: COLORS.cream,
+              },
+            }}
+          >
+            {loading ? "Generating..." : "Share Watchlist"}
+          </NormalButton>
           <PrimaryButton
             onClick={onAddMovieClick}
             sx={{
-              width: "100%",
-              minHeight: 48,
-              px: { xs: 2, md: 2.5 },
+              minHeight: 44,
+              px: { xs: 2, md: 3 },
               backgroundColor: COLORS.gold,
               borderColor: COLORS.gold,
               color: COLORS.black,
@@ -155,77 +160,8 @@ export function ShareWatchlistPanel({
           >
             + Add Movie
           </PrimaryButton>
-          <NormalButton
-            onClick={handleCopyShareLink}
-            disabled={loading}
-            sx={{
-              minHeight: 40,
-              backgroundColor: "transparent",
-              color: COLORS.taupe,
-              borderColor: `${COLORS.taupe}88`,
-              "&:hover": {
-                backgroundColor: `${COLORS.taupe}12`,
-                color: COLORS.cream,
-                borderColor: COLORS.cream,
-              },
-            }}
-          >
-            {loading ? "Generating..." : "Share Watchlist"}
-          </NormalButton>
         </Stack>
-        <Box
-          sx={{
-            border: `1.5px dashed ${COLORS.taupe}88`,
-            borderRadius: 2,
-            p: 2,
-            backgroundColor: COLORS.black,
-          }}
-        >
-          <Stack
-            spacing={1}
-            sx={{ alignItems: "center", textAlign: "center", width: "100%" }}
-          >
-            <Typography
-              variant="caption"
-              sx={{
-                color: COLORS.gold,
-                fontWeight: FONTS.weights.bold,
-                width: "100%",
-              }}
-            >
-              Your Next Watchlist
-            </Typography>
-            {nextMovies.length > 0 ? (
-              <Stack spacing={0.75}>
-                {nextMovies.map((movie, index) => (
-                  <Typography
-                    key={movie.id}
-                    variant="caption"
-                    sx={{ color: COLORS.cream, width: "100%" }}
-                  >
-                    {`${index === 0 ? "Up next" : "Then"}: ${movie.title}${movie.genre ? ` (${movie.genre})` : ""}`}
-                  </Typography>
-                ))}
-              </Stack>
-            ) : (
-              <Typography
-                variant="caption"
-                sx={{ color: COLORS.cream, width: "100%" }}
-              >
-                You don't have any movie to watch at the moment.
-              </Typography>
-            )}
-            <Box sx={{ pt: 0.5, width: "100%" }}>
-              <CustomLink
-                href="#watchlist-board"
-                onClick={handleGoToWatchlistClick}
-              >
-                Go to Watchlist
-              </CustomLink>
-            </Box>
-          </Stack>
-        </Box>
-      </Box>
+      </Stack>
 
       {error && (
         <Alert severity="error" sx={{ mt: 2 }}>
@@ -245,8 +181,15 @@ export function ShareWatchlistPanel({
           sx={{ backgroundColor: COLORS.black, color: COLORS.gold }}
         >
           Private watchlist link copied to clipboard!
+          <CustomLink
+            href="#view-shared"
+            onClick={handleViewSharedPage}
+            sx={styles.snackbarLink}
+          >
+            View page →
+          </CustomLink>
         </Alert>
       </Snackbar>
-    </Paper>
+    </Stack>
   );
 }

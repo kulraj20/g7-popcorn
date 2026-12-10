@@ -12,6 +12,7 @@ import AddMovieForm from "../addMovieForm/AddMovieForm";
 import { MovieCard } from "./MovieCard";
 import { ShareWatchlistPanel } from "../ShareWatchlistPanel";
 import { WatchlistFilters } from "./WatchlistFilters";
+import { NavigationMenu } from "../layout/NavigationMenu";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { FONTS } from "../theme";
 import { useWatchlist } from "../../hooks/useWatchlist";
@@ -22,6 +23,7 @@ const STATUS_OPTIONS = ["Want to Watch", "Watching", "Watched"];
 export function WatchlistSection({
   user,
   onPreviewShared,
+  navItems,
   activeStatus,
   onViewChange,
 }) {
@@ -63,18 +65,38 @@ export function WatchlistSection({
     .filter((m) => m.status === "Want to Watch")
     .slice(0, 2);
   const visibleStatuses = activeStatus ? [activeStatus] : STATUS_OPTIONS;
+  const navItemsWithCounts = navItems?.map((item) => ({
+    ...item,
+    count: filters.filteredMovies.filter((m) => m.status === item.id).length,
+  }));
 
   return (
     <Stack spacing={3.5} sx={{ width: "100%", textAlign: "left" }}>
-      <ShareWatchlistPanel
-        user={user}
-        nextMovies={nextMovies}
-        onAddMovieClick={() => openForm()}
-        onPreviewShared={onPreviewShared}
-        onGoToWatchlist={handleScrollToBoard}
-      />
+      <Stack spacing={2.5}>
+        <ShareWatchlistPanel
+          user={user}
+          nextMovies={nextMovies}
+          onAddMovieClick={() => openForm()}
+          onPreviewShared={onPreviewShared}
+          onGoToWatchlist={handleScrollToBoard}
+        />
 
-      <WatchlistFilters {...filters} />
+        {navItems && (
+          <NavigationMenu
+            items={navItemsWithCounts}
+            activeView={activeStatus}
+            onViewChange={onViewChange}
+          />
+        )}
+
+        <WatchlistFilters
+          {...filters}
+          onGenreChange={filters.setGenreFilter}
+          onRatingChange={filters.setRatingFilter}
+          onSortChange={filters.handleSortChange}
+          onReset={filters.resetFilters}
+        />
+      </Stack>
 
       {error && <Alert severity="error">{error}</Alert>}
 
@@ -92,24 +114,32 @@ export function WatchlistSection({
 
               return (
                 <Stack key={statusName} spacing={1.5}>
-                  <Stack
-                    direction="row"
-                    sx={{
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Typography variant="body1" fontWeight={FONTS.weights.bold}>
-                      {statusName}
-                    </Typography>
-                    <Chip
-                      label={columnMovies.length}
-                      variant="dashed"
-                      size="small"
-                    />
-                  </Stack>
+                  {/* With a tab active, the tab already shows the name and count. */}
+                  {!activeStatus && (
+                    <>
+                      <Stack
+                        direction="row"
+                        sx={{
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                        }}
+                      >
+                        <Typography
+                          variant="body1"
+                          fontWeight={FONTS.weights.bold}
+                        >
+                          {statusName}
+                        </Typography>
+                        <Chip
+                          label={columnMovies.length}
+                          variant="dashed"
+                          size="small"
+                        />
+                      </Stack>
 
-                  <Divider />
+                      <Divider />
+                    </>
+                  )}
 
                   {columnMovies.length === 0 ? (
                     <Typography

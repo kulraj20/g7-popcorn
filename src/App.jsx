@@ -13,7 +13,6 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import { AuthForm } from "./components/AuthForm";
 import { BrandLogo } from "./components/ui/BrandLogo";
-import { NavigationMenu } from "./components/layout/NavigationMenu";
 import { UserProfileCard } from "./components/layout/UserProfileCard";
 import { WatchlistSection } from "./components/watchlist/WatchlistSection";
 import { SharedWatchlistPage } from "./pages/SharedWatchlistPage";
@@ -189,18 +188,13 @@ export default function App() {
             </Stack>
           </Box>
 
-          <NavigationMenu
-            items={NAV_ITEMS}
-            activeView={activeView}
-            onViewChange={setActiveView}
-          />
-
           <Box
             component="main"
             sx={{
               flexGrow: 1,
               width: "100%",
-              maxWidth: 1200,
+              // 1200px of content like the header/footer, plus this box's own padding.
+              maxWidth: { xs: 1200 + 32, md: 1200 + 64 },
               mx: "auto",
               px: { xs: 2, md: 4 },
               py: { xs: 3, md: 4 },
@@ -212,6 +206,7 @@ export default function App() {
                 key={user.id}
                 user={user}
                 onPreviewShared={(token) => openSharedView(token)}
+                navItems={NAV_ITEMS}
                 activeStatus={activeView}
                 onViewChange={setActiveView}
               />
