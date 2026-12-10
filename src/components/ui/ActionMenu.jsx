@@ -29,6 +29,7 @@ export function ActionMenu({ renderTrigger, items, paperSx }) {
           <MenuItem
             key={item.label}
             color={item.color}
+            divider={item.divider}
             onClick={() => {
               handleClose();
               item.onClick();

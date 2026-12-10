@@ -4,16 +4,15 @@ import {
   Stack,
   Typography,
   Rating,
-  Button,
   IconButton,
 } from "@mui/material";
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import { COLORS, FONTS } from "../theme";
-import { PrimaryButton } from "../ui/Buttons";
 import { StatusChip } from "../ui/StatusChip";
 import { ActionMenu } from "../ui/ActionMenu";
 
@@ -21,18 +20,15 @@ import { ActionMenu } from "../ui/ActionMenu";
 // on-brand but quieter than StatusChip's solid gold, which stays as-is
 // for other uses.
 const genreTagSx = {
+  // 24px = one line of caption text (17px × 1.4), so the tag sits in the
+  // grey details line without making it taller.
+  height: 24,
   backgroundColor: `${COLORS.gold}1F`,
   border: `1px solid ${COLORS.gold}55`,
   "& .MuiTypography-root": { textTransform: "none" },
 };
 
-const editBtnSx = {
-  width: 96,
-  minHeight: 38,
-  px: 1.25,
-  py: 0.25,
-  "& .MuiTypography-root": { fontSize: "14px", fontWeight: FONTS.weights.bold },
-};
+const menuIconSx = { mr: 1.25, color: COLORS.taupe };
 
 export const MovieCard = ({
   movie,
@@ -72,10 +68,39 @@ export const MovieCard = ({
     recommendedBy && `Recommended by: ${recommendedBy}`,
   ].filter(Boolean);
 
-  const moveMenuItems = moveOptions.map((opt) => ({
-    label: typeof opt === "string" ? opt : opt.label,
-    onClick: () => onMoveChange?.(typeof opt === "string" ? opt : opt.value),
-  }));
+  const moveMenuItems = moveOptions.map((opt) => {
+    const label = typeof opt === "string" ? opt : opt.label;
+    const value = typeof opt === "string" ? opt : opt.value;
+    return {
+      label: `Move to ${label}`,
+      icon: <ArrowForwardIcon fontSize="small" sx={menuIconSx} />,
+      onClick: () => onMoveChange?.(value),
+    };
+  });
+
+  const actionItems = [
+    onEdit && {
+      label: editLabel,
+      icon: <EditOutlinedIcon fontSize="small" sx={menuIconSx} />,
+      onClick: () => onEdit(),
+    },
+    ...moveMenuItems,
+  ].filter(Boolean);
+
+  // Edit and Move first, then Delete set apart by a divider.
+  const menuItems = onDelete
+    ? [
+        ...actionItems.map((item, i) =>
+          i === actionItems.length - 1 ? { ...item, divider: true } : item,
+        ),
+        {
+          label: deleteLabel,
+          color: "error",
+          icon: <DeleteOutlineIcon fontSize="small" sx={{ mr: 1.25 }} />,
+          onClick: () => onDelete(),
+        },
+      ]
+    : actionItems;
 
   return (
     <Card sx={{ width: "100%", ...sx }}>
@@ -85,10 +110,7 @@ export const MovieCard = ({
           "&:last-child": { pb: { xs: 2, md: 2.25 } },
         }}
       >
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          spacing={{ xs: 1.5, md: 3 }}
-        >
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
           <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
             <Stack
               direction="row"
@@ -100,21 +122,11 @@ export const MovieCard = ({
                 variant="body1"
                 title={title}
                 className="clamp-2"
-                sx={{
-                  fontWeight: FONTS.weights.bold,
-                  maxWidth: { xs: "100%", sm: "65%" },
-                }}
+                sx={{ fontWeight: FONTS.weights.bold }}
               >
                 {title}
               </Typography>
 
-              {genre && (
-                <StatusChip
-                  label={genre}
-                  textColor={COLORS.gold}
-                  sx={genreTagSx}
-                />
-              )}
               {status === "Watched" && rating > 0 && (
                 <Rating
                   value={rating}
@@ -138,64 +150,49 @@ export const MovieCard = ({
               </Typography>
             )}
 
-            {movieDetails.length > 0 && (
-              <Typography variant="caption" sx={{ color: COLORS.taupe }}>
-                {movieDetails.join(" · ")}
-              </Typography>
+            {/* The genre tag leads the details line, so it sits at the same
+                spot on every card instead of following the title's length. */}
+            {(genre || movieDetails.length > 0) && (
+              <Stack
+                direction="row"
+                useFlexGap
+                spacing={1}
+                // "baseline" lines up the bottom of the tag's text with the
+                // bottom of the grey text, so the words read as one line.
+                sx={{ flexWrap: "wrap", alignItems: "baseline" }}
+              >
+                {genre && (
+                  <StatusChip
+                    label={genre}
+                    textColor={COLORS.gold}
+                    sx={genreTagSx}
+                  />
+                )}
+                {movieDetails.length > 0 && (
+                  <Typography variant="caption" sx={{ color: COLORS.taupe }}>
+                    {movieDetails.join(" · ")}
+                  </Typography>
+                )}
+              </Stack>
             )}
           </Stack>
 
-          <Stack
-            direction="row"
-            useFlexGap
-            sx={{
-              flexWrap: "wrap",
-              alignItems: "flex-start",
-              gap: 1.5,
-              width: { xs: "100%", md: 320 },
-              flexShrink: 0,
-              borderTop: { xs: `1px solid ${COLORS.taupe}33`, md: "none" },
-              borderLeft: { xs: "none", md: `1px solid ${COLORS.taupe}33` },
-              pt: { xs: 1.5, md: 0 },
-              pl: { xs: 0, md: 2.5 },
-            }}
-          >
-            {moveMenuItems.length > 0 && (
-              <ActionMenu
-                items={moveMenuItems}
-                renderTrigger={(props) => (
-                  <Button
-                    {...props}
-                    variant="outlined"
-                    endIcon={<ExpandMoreIcon />}
-                  >
-                    Move to
-                  </Button>
-                )}
-              />
-            )}
-
-            <PrimaryButton onClick={onEdit} sx={editBtnSx}>
-              {editLabel}
-            </PrimaryButton>
-
+          {menuItems.length > 0 && (
             <ActionMenu
-              paperSx={{ mt: 0.75 }}
-              items={[
-                {
-                  label: deleteLabel,
-                  color: "error",
-                  icon: <DeleteOutlineIcon fontSize="small" sx={{ mr: 1 }} />,
-                  onClick: () => onDelete?.(),
-                },
-              ]}
+              paperSx={{ mt: 0.75, minWidth: 200 }}
+              items={menuItems}
               renderTrigger={(props) => (
-                <IconButton {...props} aria-label={`More actions for ${title}`}>
+                <IconButton
+                  {...props}
+                  size="small"
+                  aria-label={`More actions for ${title}`}
+                  sx={{ flexShrink: 0, color: COLORS.taupe, mr: -0.5 }}
+                >
                   <MoreHorizIcon />
                 </IconButton>
               )}
             />
-          </Stack>
+          )}
         </Stack>
       </CardContent>
     </Card>
