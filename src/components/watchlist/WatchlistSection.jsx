@@ -144,7 +144,7 @@ export function WatchlistSection({
                   {columnMovies.length === 0 ? (
                     <Typography
                       variant="caption"
-                      color="text.secondary"
+                      color="textSecondary"
                       sx={{ textAlign: "center", py: 2 }}
                     >
                       No movies in {statusName.toLowerCase()}.

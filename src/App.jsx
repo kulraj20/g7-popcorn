@@ -219,25 +219,16 @@ export default function App() {
               borderTop: `1px solid ${COLORS.taupe}33`,
               backgroundColor: COLORS.darkGray,
               px: { xs: 2, md: 4 },
-              py: 2.5,
+              py: 2,
+              textAlign: "center",
             }}
           >
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              spacing={1}
-              sx={{
-                justifyContent: "space-between",
-                alignItems: { xs: "flex-start", sm: "center" },
-                maxWidth: 1200,
-                mx: "auto",
-                width: "100%",
-              }}
+            <Typography
+              variant="caption"
+              sx={{ color: COLORS.taupe, fontSize: "14px" }}
             >
-              <BrandLogo compact />
-              <Typography variant="caption" sx={{ color: COLORS.taupe }}>
-                Track, rate, and share your movie watchlist.
-              </Typography>
-            </Stack>
+              Made by Popcorn Inc.
+            </Typography>
           </Box>
         </Box>
       )}

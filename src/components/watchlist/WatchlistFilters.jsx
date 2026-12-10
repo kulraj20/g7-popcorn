@@ -42,22 +42,26 @@ const styles = {
     gridTemplateColumns: `repeat(auto-fill, minmax(${GENRE_MIN_WIDTH}px, 1fr))`,
     gap: 1,
   },
-  genreChip: {
+  // Unselected chips use the grey text colour (taupe, the theme's
+  // text.secondary) so the selected gold chip stands out; cream on hover.
+  genreChip: (selected) => ({
     width: "100%",
-  },
+    ...(!selected && {
+      color: COLORS.taupe,
+      "&:hover": { color: COLORS.cream },
+    }),
+  }),
   controls: {
     alignItems: "center",
   },
-  // Filled dark surface so the dropdowns read as controls next to the chips.
-  // A changed (non-default) value turns the border and text gold, like a
-  // selected chip.
+  // Same quiet look as an unselected chip (transparent, grey text, taupe88
+  // border). A changed (non-default) value turns gold, like a selected chip.
   select: (changed) => ({
     height: 38,
     borderRadius: "6px",
     fontSize: "14px",
     fontWeight: FONTS.weights.bold,
-    backgroundColor: COLORS.darkGray,
-    color: changed ? COLORS.gold : COLORS.cream,
+    color: changed ? COLORS.gold : COLORS.taupe,
     "& .MuiOutlinedInput-notchedOutline": {
       borderColor: changed ? COLORS.gold : `${COLORS.taupe}88`,
     },
@@ -65,7 +69,7 @@ const styles = {
     "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
       borderColor: COLORS.gold,
     },
-    "& .MuiSvgIcon-root": { color: changed ? COLORS.gold : COLORS.cream },
+    "& .MuiSvgIcon-root": { color: changed ? COLORS.gold : COLORS.taupe },
   }),
   selectPrefix: {
     mr: 0.75,
@@ -73,7 +77,7 @@ const styles = {
     fontWeight: FONTS.weights.regular,
   },
   directionButton: {
-    backgroundColor: COLORS.darkGray,
+    color: COLORS.taupe,
     borderColor: `${COLORS.taupe}88`,
   },
   resetLink: {
@@ -119,7 +123,7 @@ export function WatchlistFilters({
                 onClick={() => onGenreChange(genre)}
                 color={selected ? "primary" : "default"}
                 variant={selected ? "filled" : "outlined"}
-                sx={styles.genreChip}
+                sx={styles.genreChip(selected)}
               />
             );
           })}

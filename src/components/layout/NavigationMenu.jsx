@@ -1,7 +1,13 @@
 import { Box, Button, Stack } from "@mui/material";
 import { COLORS, FONTS } from "../theme";
 
+// Single-digit counts fit beside the labels on a ~400px phone; from two
+// digits the three tabs no longer fit one row, so counts move under labels.
+const STACK_COUNTS_FROM = 10;
+
 export function NavigationMenu({ items, activeView, onViewChange }) {
+  const stackCounts = items.some((item) => (item.count ?? 0) >= STACK_COUNTS_FROM);
+
   return (
     <Box
       component="nav"
@@ -34,6 +40,10 @@ export function NavigationMenu({ items, activeView, onViewChange }) {
                 minWidth: 0,
                 minHeight: 52,
                 px: 1,
+                // Phones with large counts: count goes under the label so all
+                // tabs still fit one row.
+                flexDirection: stackCounts ? { xs: "column", sm: "row" } : "row",
+                whiteSpace: "nowrap",
                 fontSize: { xs: "15px", sm: "17px" },
                 fontWeight: FONTS.weights.bold,
                 color: isActive ? COLORS.gold : COLORS.cream,
@@ -51,7 +61,8 @@ export function NavigationMenu({ items, activeView, onViewChange }) {
                 <Box
                   component="span"
                   sx={{
-                    ml: 1,
+                    ml: stackCounts ? { xs: 0, sm: 1 } : 1,
+                    mt: stackCounts ? { xs: 0.5, sm: 0 } : 0,
                     px: 0.875,
                     minWidth: 22,
                     lineHeight: "22px",

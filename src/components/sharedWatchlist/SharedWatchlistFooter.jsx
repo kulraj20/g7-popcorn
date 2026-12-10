@@ -29,7 +29,7 @@ export function SharedWatchlistFooter({ onGoToMyWatchlist }) {
       >
         <Stack spacing={0.75}>
           <BrandLogo compact />
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             Keep a close movie for the right night.
           </Typography>
         </Stack>

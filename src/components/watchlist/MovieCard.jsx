@@ -17,6 +17,15 @@ import { PrimaryButton } from "../ui/Buttons";
 import { StatusChip } from "../ui/StatusChip";
 import { ActionMenu } from "../ui/ActionMenu";
 
+// Soft gold-tinted genre tag (same recipe as the theme's "dashed" chip):
+// on-brand but quieter than StatusChip's solid gold, which stays as-is
+// for other uses.
+const genreTagSx = {
+  backgroundColor: `${COLORS.gold}1F`,
+  border: `1px solid ${COLORS.gold}55`,
+  "& .MuiTypography-root": { textTransform: "none" },
+};
+
 const editBtnSx = {
   width: 96,
   minHeight: 38,
@@ -31,6 +40,8 @@ export const MovieCard = ({
   genre: genreProp,
   status: statusProp,
   description: descriptionProp,
+  runtime: runtimeProp,
+  recommendedBy: recommendedByProp,
   rating: ratingProp,
   onRatingChange,
   readOnlyRating = false,
@@ -46,7 +57,20 @@ export const MovieCard = ({
   const genre = movie?.genre ?? genreProp;
   const status = movie?.status ?? statusProp;
   const description = movie?.description ?? descriptionProp;
+  const runtime = movie?.runtime ?? runtimeProp;
+  const recommendedBy = movie?.recommendedBy ?? recommendedByProp;
   const rating = movie?.rating ?? ratingProp ?? 0;
+  const runtimeLabel = runtime
+    ? `Runtime: ${
+        /\s*(min|minutes?)$/i.test(String(runtime))
+          ? runtime
+          : `${runtime} min`
+      }`
+    : null;
+  const movieDetails = [
+    runtimeLabel,
+    recommendedBy && `Recommended by: ${recommendedBy}`,
+  ].filter(Boolean);
 
   const moveMenuItems = moveOptions.map((opt) => ({
     label: typeof opt === "string" ? opt : opt.label,
@@ -84,7 +108,13 @@ export const MovieCard = ({
                 {title}
               </Typography>
 
-              {genre && <StatusChip label={genre} />}
+              {genre && (
+                <StatusChip
+                  label={genre}
+                  textColor={COLORS.gold}
+                  sx={genreTagSx}
+                />
+              )}
               {status === "Watched" && rating > 0 && (
                 <Rating
                   value={rating}
@@ -105,6 +135,12 @@ export const MovieCard = ({
             {description && (
               <Typography variant="caption" className="clamp-2">
                 {description}
+              </Typography>
+            )}
+
+            {movieDetails.length > 0 && (
+              <Typography variant="caption" sx={{ color: COLORS.taupe }}>
+                {movieDetails.join(" · ")}
               </Typography>
             )}
           </Stack>

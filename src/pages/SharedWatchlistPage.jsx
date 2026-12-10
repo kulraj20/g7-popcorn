@@ -127,7 +127,7 @@ export function SharedWatchlistPage({
                 <Typography variant="h1" sx={styles.heading}>
                   {data.watchlistName}
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="textSecondary">
                   Browse and explore the movies in this collection.
                 </Typography>
               </Stack>

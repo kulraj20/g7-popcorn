@@ -65,9 +65,20 @@ export const UserProfileCard = ({
       <NormalButton
         onClick={onSignOut}
         sx={{
-          py: 0.5,
-          px: 2,
-          borderColor: "transparent",
+          // Quiet secondary action: outlined, grey, small; it shouldn't
+          // compete with the page's primary actions (e.g. Add Movie).
+          py: 0.25,
+          px: 1.75,
+          minHeight: 36,
+          backgroundColor: "transparent",
+          color: COLORS.cream,
+          borderColor: COLORS.taupe,
+          "& .MuiTypography-root": { fontSize: "16px" },
+          "&:hover": {
+            backgroundColor: `${COLORS.cream}14`,
+            color: COLORS.cream,
+            borderColor: COLORS.cream,
+          },
         }}
       >
         {signOutLabel}
