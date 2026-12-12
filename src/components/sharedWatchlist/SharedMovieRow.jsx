@@ -59,7 +59,7 @@ export function SharedMovieRow({
           {movie.title}
         </Typography>
         {movie.description && (
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             {movie.description}
           </Typography>
         )}

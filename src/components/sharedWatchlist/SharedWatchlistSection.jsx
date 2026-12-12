@@ -54,7 +54,7 @@ export function SharedWatchlistSection({
 
       {movies.length === 0 ? (
         <Box sx={styles.emptyState}>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             No movies in {label.toLowerCase()} yet.
           </Typography>
         </Box>

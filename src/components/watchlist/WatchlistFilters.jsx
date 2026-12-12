@@ -1,8 +1,18 @@
-import { Chip, Paper, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  IconButton,
+  Link,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+} from "@mui/material";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import { COLORS, FONTS } from "../theme";
 
 const RATING_OPTIONS = [
-  { value: "All", label: "All ratings" },
+  { value: "All", label: "Any" },
   { value: "4", label: "4+ stars" },
   { value: "3", label: "3+ stars" },
 ];
@@ -13,22 +23,81 @@ const SORT_OPTIONS = [
   { value: "rating", label: "Top rated" },
 ];
 
-function FilterGroup({ label, children }) {
-  return (
-    <Stack spacing={0.75}>
-      <Typography
-        variant="caption"
-        color="text.secondary"
-        sx={{ fontSize: "14px" }}
-      >
-        {label}
-      </Typography>
-      <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
-        {children}
-      </Stack>
-    </Stack>
-  );
-}
+// Chip and IconButton sizes come from the theme (theme/components.js):
+// chips are 34px, icon buttons and outlined buttons are 38px with a 6px
+// radius. The selects below match the 38px controls.
+const styles = {
+  container: {
+    backgroundColor: "transparent",
+    border: "none",
+    p: 0,
+  },
+  controls: {
+    alignItems: "center",
+    flexWrap: "wrap",
+    rowGap: 1,
+  },
+  // Selects and the sort-direction arrow always share one line; on narrow
+  // screens the selects shrink (their text ellipsises) instead of wrapping.
+  // Only the reset link may drop to the next line.
+  selectRow: {
+    alignItems: "center",
+    flexWrap: "nowrap",
+    gap: { xs: 0.75, sm: 1 },
+    minWidth: 0,
+    maxWidth: "100%",
+  },
+  // Same quiet look as an unselected chip (transparent, grey text, taupe88
+  // border). A changed (non-default) value turns gold, like a selected chip.
+  select: (changed) => ({
+    height: 38,
+    minWidth: 0,
+    flexShrink: 1,
+    // Tighter padding on phones so all three selects fit beside the arrow.
+    "& .MuiSelect-select.MuiInputBase-input.MuiOutlinedInput-input": {
+      pl: { xs: 1.25, sm: 1.75 },
+      pr: { xs: "30px", sm: "32px" },
+    },
+    borderRadius: "6px",
+    fontSize: "14px",
+    fontWeight: FONTS.weights.bold,
+    color: changed ? COLORS.gold : COLORS.taupe,
+    "& .MuiOutlinedInput-notchedOutline": {
+      borderColor: changed ? COLORS.gold : `${COLORS.taupe}88`,
+    },
+    "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: COLORS.gold },
+    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+      borderColor: COLORS.gold,
+    },
+    "& .MuiSvgIcon-root": { color: changed ? COLORS.gold : COLORS.taupe },
+  }),
+  selectPrefix: {
+    mr: { xs: 0.5, sm: 0.75 },
+    color: COLORS.taupe,
+    fontWeight: FONTS.weights.regular,
+  },
+  directionButton: {
+    flexShrink: 0,
+    color: COLORS.taupe,
+    borderColor: `${COLORS.taupe}88`,
+  },
+  // Sits right after the controls with a normal gap (not pushed to the
+  // edge), vertically centred on the 38px controls.
+  resetLink: {
+    ml: 1,
+    height: 38,
+    display: "inline-flex",
+    alignItems: "center",
+    fontSize: "14px",
+    whiteSpace: "nowrap",
+    color: COLORS.gold,
+    textDecorationColor: COLORS.gold,
+    "&:hover": { color: COLORS.taupe },
+  },
+};
+
+const optionLabel = (options, value) =>
+  options.find((o) => o.value === value)?.label ?? value;
 
 export function WatchlistFilters({
   availableGenres,
@@ -42,105 +111,104 @@ export function WatchlistFilters({
   hasActiveFilters,
   onReset,
 }) {
+  const isAsc = sortDirection === "asc";
+
   return (
-    <Paper
-      elevation={0}
-      sx={{
-        border: `1px solid ${COLORS.taupe}44`,
-        borderRadius: 2,
-        p: { xs: 2, md: 2.5 },
-      }}
-    >
-      <Stack spacing={2}>
-        <Typography
-          variant="body1"
-          sx={{
-            fontWeight: FONTS.weights.bold,
-            minHeight: 36,
-            display: "flex",
-            alignItems: "center",
-          }}
-        >
-          Filters and sorting
-        </Typography>
+    <Paper elevation={0} sx={styles.container}>
+      <Stack spacing={1.5}>
+        <Stack direction="row" useFlexGap spacing={1} sx={styles.controls}>
+          <Stack direction="row" useFlexGap sx={styles.selectRow}>
+            <Select
+              size="small"
+              value={genreFilter}
+              onChange={(e) => onGenreChange(e.target.value)}
+              inputProps={{ "aria-label": "Filter by genre" }}
+              renderValue={(value) => (
+                <>
+                  <Box component="span" sx={styles.selectPrefix}>
+                    Genre
+                  </Box>
+                  {value}
+                </>
+              )}
+              sx={styles.select(genreFilter !== "All")}
+            >
+              {availableGenres.map((genre) => (
+                <MenuItem key={genre} value={genre}>
+                  {genre === "All" ? "All genres" : genre}
+                </MenuItem>
+              ))}
+            </Select>
 
-        <FilterGroup label="GENRE">
-          {availableGenres.map((genre) => {
-            const selected = genreFilter === genre;
-            return (
-              <Chip
-                key={genre}
-                label={genre === "All" ? "All genres" : genre}
-                clickable
-                aria-pressed={selected}
-                onClick={() => onGenreChange(genre)}
-                color={selected ? "primary" : "default"}
-                variant={selected ? "filled" : "outlined"}
-              />
-            );
-          })}
-        </FilterGroup>
+            <Select
+              size="small"
+              value={ratingFilter}
+              onChange={(e) => onRatingChange(e.target.value)}
+              inputProps={{ "aria-label": "Filter by rating" }}
+              renderValue={(value) => (
+                <>
+                  <Box component="span" sx={styles.selectPrefix}>
+                    Rating
+                  </Box>
+                  {optionLabel(RATING_OPTIONS, value)}
+                </>
+              )}
+              sx={styles.select(ratingFilter !== "All")}
+            >
+              {RATING_OPTIONS.map(({ value, label }) => (
+                <MenuItem key={value} value={value}>
+                  {label}
+                </MenuItem>
+              ))}
+            </Select>
 
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={{ xs: 2, sm: 3 }}
-          sx={{ alignItems: { xs: "flex-start", sm: "flex-end" } }}
-        >
-          <FilterGroup label="RATING">
-            {RATING_OPTIONS.map(({ value, label }) => {
-              const selected = ratingFilter === value;
-              return (
-                <Chip
-                  key={value}
-                  label={label}
-                  clickable
-                  aria-pressed={selected}
-                  onClick={() => onRatingChange(value)}
-                  color={selected ? "primary" : "default"}
-                  variant={selected ? "filled" : "outlined"}
-                />
-              );
-            })}
-          </FilterGroup>
+            <Select
+              size="small"
+              value={sortBy}
+              onChange={(e) => onSortChange(e.target.value)}
+              inputProps={{ "aria-label": "Sort by" }}
+              renderValue={(value) => (
+                <>
+                  <Box component="span" sx={styles.selectPrefix}>
+                    Sort
+                  </Box>
+                  {optionLabel(SORT_OPTIONS, value)}
+                </>
+              )}
+              sx={styles.select(sortBy !== "newest")}
+            >
+              {SORT_OPTIONS.map(({ value, label }) => (
+                <MenuItem key={value} value={value}>
+                  {label}
+                </MenuItem>
+              ))}
+            </Select>
 
-          <FilterGroup label="SORT BY">
-            {SORT_OPTIONS.map(({ value, label }) => {
-              const selected = sortBy === value;
-              const directionLabel =
-                sortDirection === "asc" ? "ascending" : "descending";
-              const chipLabel = selected
-                ? `${label} ${sortDirection === "asc" ? "↑" : "↓"}`
-                : label;
+            <IconButton
+              onClick={() => onSortChange(sortBy)}
+              sx={styles.directionButton}
+              aria-label={`Sorted ${isAsc ? "ascending" : "descending"}. Click to reverse order.`}
+            >
+              {isAsc ? (
+                <ArrowUpwardIcon fontSize="small" />
+              ) : (
+                <ArrowDownwardIcon fontSize="small" />
+              )}
+            </IconButton>
+          </Stack>
 
-              return (
-                <Chip
-                  key={value}
-                  label={chipLabel}
-                  clickable
-                  aria-pressed={selected}
-                  aria-label={
-                    selected
-                      ? `${label}, sorted ${directionLabel}. Click to reverse order.`
-                      : `Sort by ${label}`
-                  }
-                  onClick={() => onSortChange(value)}
-                  color={selected ? "primary" : "default"}
-                  variant={selected ? "filled" : "outlined"}
-                />
-              );
-            })}
-
-            {hasActiveFilters && (
-              <Chip
-                label="Reset All"
-                clickable
-                onClick={onReset}
-                aria-label="Reset filters and sorting"
-                variant="dashed"
-                sx={{ ml: 2 }}
-              />
-            )}
-          </FilterGroup>
+          {hasActiveFilters && (
+            <Link
+              component="button"
+              type="button"
+              onClick={onReset}
+              aria-label="Reset filters and sorting"
+              underline="always"
+              sx={styles.resetLink}
+            >
+              Reset all
+            </Link>
+          )}
         </Stack>
       </Stack>
     </Paper>
