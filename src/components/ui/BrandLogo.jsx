@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
-import { COLORS, FONTS } from "./theme";
+import { COLORS, FONTS } from "../theme";
 
 export function BrandLogo({ compact = false }) {
   const markSize = compact ? 38 : 52;

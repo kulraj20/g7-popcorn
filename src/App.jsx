@@ -12,10 +12,9 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import { AuthForm } from "./components/AuthForm";
-import { BrandLogo } from "./components/BrandLogo";
-import { NavigationMenu } from "./components/NavigationMenu";
-import { UserProfileCard } from "./components/UserProfileCard";
-import { WatchlistSection } from "./components/WatchlistSection";
+import { BrandLogo } from "./components/ui/BrandLogo";
+import { UserProfileCard } from "./components/layout/UserProfileCard";
+import { WatchlistSection } from "./components/watchlist/WatchlistSection";
 import { SharedWatchlistPage } from "./pages/SharedWatchlistPage";
 import { COLORS, FONTS, theme } from "./components/theme";
 import { getBack4App, isBack4AppConfigured } from "./lib/back4app";
@@ -189,18 +188,13 @@ export default function App() {
             </Stack>
           </Box>
 
-          <NavigationMenu
-            items={NAV_ITEMS}
-            activeView={activeView}
-            onViewChange={setActiveView}
-          />
-
           <Box
             component="main"
             sx={{
               flexGrow: 1,
               width: "100%",
-              maxWidth: 1200,
+              // 1200px of content like the header/footer, plus this box's own padding.
+              maxWidth: { xs: 1200 + 32, md: 1200 + 64 },
               mx: "auto",
               px: { xs: 2, md: 4 },
               py: { xs: 3, md: 4 },
@@ -212,6 +206,7 @@ export default function App() {
                 key={user.id}
                 user={user}
                 onPreviewShared={(token) => openSharedView(token)}
+                navItems={NAV_ITEMS}
                 activeStatus={activeView}
                 onViewChange={setActiveView}
               />
@@ -224,25 +219,16 @@ export default function App() {
               borderTop: `1px solid ${COLORS.taupe}33`,
               backgroundColor: COLORS.darkGray,
               px: { xs: 2, md: 4 },
-              py: 2.5,
+              py: 2,
+              textAlign: "center",
             }}
           >
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              spacing={1}
-              sx={{
-                justifyContent: "space-between",
-                alignItems: { xs: "flex-start", sm: "center" },
-                maxWidth: 1200,
-                mx: "auto",
-                width: "100%",
-              }}
+            <Typography
+              variant="caption"
+              sx={{ color: COLORS.taupe, fontSize: "14px" }}
             >
-              <BrandLogo compact />
-              <Typography variant="caption" sx={{ color: COLORS.taupe }}>
-                Track, rate, and share your movie watchlist.
-              </Typography>
-            </Stack>
+              Made by Popcorn Inc.
+            </Typography>
           </Box>
         </Box>
       )}
