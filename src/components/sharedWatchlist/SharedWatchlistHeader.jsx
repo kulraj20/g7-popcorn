@@ -14,7 +14,7 @@ const styles = {
   container: {
     justifyContent: "space-between",
     alignItems: "center",
-    maxWidth: 1040,
+    maxWidth: 800,
     mx: "auto",
     width: "100%",
   },

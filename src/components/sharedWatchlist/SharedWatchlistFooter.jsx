@@ -13,7 +13,7 @@ const styles = {
   container: {
     justifyContent: "space-between",
     alignItems: { xs: "stretch", sm: "center" },
-    maxWidth: 1040,
+    maxWidth: 800,
     mx: "auto",
     width: "100%",
   },
@@ -27,13 +27,12 @@ export function SharedWatchlistFooter({ onGoToMyWatchlist }) {
         spacing={2}
         sx={styles.container}
       >
-        <Stack spacing={0.75}>
-          <BrandLogo compact />
-          <Typography variant="caption" color="textSecondary">
-            Keep a close movie for the right night.
-          </Typography>
-        </Stack>
-
+        <Typography
+          variant="caption"
+          sx={{ color: COLORS.taupe, fontSize: "14px" }}
+        >
+          Made by Popcorn Inc.
+        </Typography>
         <NormalButton onClick={onGoToMyWatchlist}>
           Start your own watchlist →
         </NormalButton>
