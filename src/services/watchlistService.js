@@ -10,7 +10,7 @@ function mapMovieObject(movie) {
     title: movie.get("title") || "",
     description: movie.get("description") || "",
     genre: movie.get("genre") || "",
-    runtime: movie.get("runtime_min") || "",
+    runtime: movie.get("runtime_min") ?? "",
     status: movie.get("status") || "",
     recommendedBy: movie.get("recommended_by") || "",
     rating: movie.get("rating") ?? 0,
@@ -109,7 +109,10 @@ export async function saveMovieToWatchlist(user, movieData, movieId = null) {
     movie.set("title", movieData.title);
     movie.set("description", movieData.description || "");
     movie.set("genre", movieData.genre || "");
-    movie.set("runtime_min", movieData.runtime || "");
+    movie.set(
+      "runtime_min",
+      movieData.runtime ? Number(movieData.runtime) : null,
+    );
     movie.set("status", movieData.status);
     movie.set("recommended_by", movieData.recommendedBy || "");
     movie.set("rating", movieData.rating ? Number(movieData.rating) : 0);
