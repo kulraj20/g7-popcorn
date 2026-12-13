@@ -1,8 +1,7 @@
-import React from "react";
 import { Paper, Stack, Avatar, Typography } from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
-import { COLORS, FONTS } from "./theme";
-import { NormalButton } from "./Buttons";
+import { COLORS, FONTS } from "../theme";
+import { NormalButton } from "../ui/Buttons";
 
 export const UserProfileCard = ({
   name,
@@ -24,11 +23,10 @@ export const UserProfileCard = ({
   >
     <Stack
       direction="row"
-      alignItems="center"
-      justifyContent="space-between"
+      sx={{ justifyContent: "space-between", alignItems: "center" }}
       spacing={2}
     >
-      <Stack direction="row" alignItems="center" spacing={1.5}>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
         <Avatar
           src={avatarUrl}
           sx={{
@@ -67,9 +65,20 @@ export const UserProfileCard = ({
       <NormalButton
         onClick={onSignOut}
         sx={{
-          py: 0.5,
-          px: 2,
-          borderColor: "transparent",
+          // Quiet secondary action: outlined, grey, small; it shouldn't
+          // compete with the page's primary actions (e.g. Add Movie).
+          py: 0.25,
+          px: 1.75,
+          minHeight: 36,
+          backgroundColor: "transparent",
+          color: COLORS.cream,
+          borderColor: COLORS.taupe,
+          "& .MuiTypography-root": { fontSize: "16px" },
+          "&:hover": {
+            backgroundColor: `${COLORS.cream}14`,
+            color: COLORS.cream,
+            borderColor: COLORS.cream,
+          },
         }}
       >
         {signOutLabel}
