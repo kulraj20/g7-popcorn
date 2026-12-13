@@ -121,14 +121,8 @@ export function SharedWatchlistPage({
               sx={styles.hero}
             >
               <Stack spacing={0.5}>
-                <Typography variant="caption" sx={styles.kicker}>
-                  Shared Watchlist
-                </Typography>
                 <Typography variant="h1" sx={styles.heading}>
                   {data.watchlistName}
-                </Typography>
-                <Typography variant="caption" color="textSecondary">
-                  Browse and explore the movies in this collection.
                 </Typography>
               </Stack>
 
@@ -137,16 +131,6 @@ export function SharedWatchlistPage({
                   label={`${data.movies.length} movies`}
                   textColor={COLORS.gold}
                   sx={styles.countBadge}
-                />
-                <StatusChip
-                  label="Read-only"
-                  textColor={COLORS.cream}
-                  sx={styles.infoBadge}
-                />
-                <StatusChip
-                  label="No sign-in"
-                  textColor={COLORS.cream}
-                  sx={styles.infoBadge}
                 />
               </Stack>
             </Stack>

@@ -17,7 +17,6 @@ const styles = {
   heading: {
     fontSize: { xs: "32px", md: "45px" },
   },
-  // Both buttons share one height; on phones they split the row evenly.
   buttonRow: {
     "& > .MuiButton-root": {
       minHeight: 44,
